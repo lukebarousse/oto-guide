@@ -3,7 +3,7 @@
 Written 2026-10-12 so a new session (desktop or cloud) can continue from here. Read `CLAUDE.md` first; this is the narrative behind it.
 
 ## Where things live
-- Working repo: `~/Developer/side-projects/oto-guide` → live at https://teamguide.outbackintheozarks.com (GitHub Pages; push to `main` = deploy in ~1–3 min). The `OutbackInTheOzarks` repo is retired (run1.fun redirect + an old PDF) — leave it alone.
+- Working repo: `~/Developer/projects/oto-guide` → live at https://teamguide.outbackintheozarks.com (GitHub Pages; push to `main` = deploy in ~1–3 min). The `OutbackInTheOzarks` repo is retired (run1.fun redirect + an old PDF) — leave it alone.
 - Build: `python3 -m venv .venv && .venv/bin/pip install qrcode pillow`; `cd builder`; `../.venv/bin/python build.py`; `OTO_DATA=data65 OTO_OUT=out65 ../.venv/bin/python build.py`; `cp out/*.html .. && cp out65/*.html ../65/`. **`git pull --ff-only` first** — cloud sessions push straight to `main`.
 - Luke runs any SQL himself in the Supabase SQL editor. Writes to the `legs` table need his admin login (`builder/push_legs.py`, or a SQL block like `supabase/update_legs_2026-10-12.sql`). Reads are public via the anon key in `js/config.js`.
 
