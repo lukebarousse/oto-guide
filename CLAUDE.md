@@ -39,6 +39,10 @@ Never edit the root/65 HTML directly — always regenerate. `data65.py` derives 
 - Header meta everywhere reads `OTO 205 · Oct 9–10, 2026`; the guide pages derive it from `RACE["dates"]`, `settings.html` has its own `RACE_DATES` map — update both at season rollover.
 - Deploy = push to `main`; GitHub Pages builds in ~1–3 min. Verify with `gh run list --workflow pages-build-deployment --limit 1` and a `curl` of the live page with a cache-buster. Live URL: https://teamguide.outbackintheozarks.com (run1.fun redirects here from the retired `OutbackInTheOzarks` repo — leave that repo alone).
 - `.github/workflows/keepalive.yml` pings Supabase daily so the free project never pauses off-season. A run "cancelled — job was not acquired by Runner" is a GitHub outage, not our bug. GitHub disables schedules after 60 days without commits; the workflow re-enables itself through the API each run to reset that timer.
+- DB changes go in BOTH `supabase/schema.sql` (fresh install) and `supabase/migrations.sql` (idempotent). The assistant can't run SQL: Luke pastes `migrations.sql` into the Supabase SQL editor.
+- Timeline estimator: `PLAN` in `builder/data.py` (wave start `start_hhmm`, assumed pace, sun times) drives estimated leg start times, the chart's night shading and the clock ticks. On-page overrides persist in localStorage keys `oto_pace` / `oto_start` (shared across pages). The 65-mile official Saturday start time is unconfirmed (`data65.py` TODO, default 07:00).
+- The Claude Browser pane renders local file:// pages as static, often stale snapshots. Serve with `python3 -m http.server`, or check with headless-Chrome screenshots.
+- iOS Safari keeps native `<button>` appearance and drops custom backgrounds; use `-webkit-appearance:none; appearance:none`. Luke's iPhone screenshots are the ground truth, not desktop rendering.
 - Admin can't be signed into from a test harness; to exercise its table code, fetch `admin.html`, run its IIFE body with `new Function(body + 'window.__t={loadSeasons,loadTeams}')()` and call those — reads are public.
 
 ## State as of 2026-10-12
